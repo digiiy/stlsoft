@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>충청북도교육청 AI 배움이</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Axios 라이브러리 추가
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    -->
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🏫</div>
+                    <h1>충청북도북교육청</h1>
+                </div>
+                <div class="search-box">
+                    <input type="text" placeholder="검색어를 입력해주세요">
+                    <button>🔍</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 메인 컨텐츠 -->
+        <main class="main-content">
+            <div class="content-wrapper">
+                <!-- 메인 컨텐츠 -->
+                <div class="main-section">
+                    <div class="welcome-section">
+                        <h2>충청북도교육청에 오신 것을 환영합니다</h2>
+                        <p>교육 관련 궁금한 사항이 있으시면 챗봇에게 문의해보세요!</p>
+                    </div>
+                    
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <h3>📚 교육정보</h3>
+                            <p>충북시 교육정책 및 교육과정 안내</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>🏫 학교정보</h3>
+                            <p>충북시 소재 학교 정보 및 현황</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>📋 행정정보</h3>
+                            <p>교육행정 서비스 및 민원 안내</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>📢 공지사항</h3>
+                            <p>최신 교육청 소식 및 공지사항</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 챗봇 토글 버튼 
+    <div class="chatbot-toggle" onclick="openChatPopup()">
+        <div class="toggle-icon">💬</div>
+        <span class="toggle-text">챗봇</span>
+    </div>
+    -->
+
+    <div style="display: flex; justify-content: space-between; right: 30px; bottom: 30px; position: fixed;">
+        <!--
+        <button class="" onclick="openChatPopup()" style="margin-right: 20px; padding: 10px;">새창열기</button>
+        <button class="" onclick="chatIframePopupToggle()" style="padding: 10px;">Iframe</button>
+        -->
+        <div class="chatbot-toggle" onclick="openChatPopup()" style="margin-right: 20px;">
+            <div class="toggle-icon">💬</div>
+            <span class="toggle-text">새창열기</span>
+        </div>
+        
+        <div class="chatbot-toggle" onclick="chatIframePopupToggle()">
+            <div class="toggle-icon">💬</div>
+            <span class="toggle-text">Iframe</span>
+        </div>
+    </div>
+
+    <div id="popup-container" style="position: fixed; bottom: 100px; right: 30px; width: 800px; height: 700px;
+        display: none; flex-direction: column; z-index: 1000; box-shadow: 0 0 20px rgba(0,0,0,0.4); border-radius: 15px; overflow: hidden;"
+    >
+        <div class="chatbot-header">
+            <div class="bot-avatar">
+                <div class="icon-songyi"></div>
+            </div>
+            <div class="bot-info">
+                <h3>충청북도교육청 AI 배움이</h3>
+                <span class="status">온라인</span>
+            </div>
+            <button class="close-btn" onclick="chatIframePopupToggle()">×</button>
+        </div>
+        <!-- 로컬테스트 -->
+         <iframe id="popup-iframe" src="http://localhost:9090/cbe_popup?view=iframe" style="width:100%; height: 100%; border: none;"></iframe>
+        
+        <!-- 도커-로컬
+        <iframe id="popup-iframe" src="http://localhost:3000/cbe_popup?view=iframe" style="width:100%; height: 100%; border: none;"></iframe>
+        -->
+         <!-- 회사서버 -->
+        <!-- <iframe id="popup-iframe" src="http://211.229.231.45:3000/cbe_popup?view=iframe" style="width:100%; height: 100%; border: none;"></iframe> -->
+        
+    </div>
+
+</body>
+<script>
+    function openChatPopup() {
+        //모니터 정보 확인
+        console.log(window.screen)
+
+        //로컬테스트
+        window.open('http://localhost:9090/cbe_popup','_blank','width=800, height=640, top=50, left=50')
+        //도커 - 로컬
+        //window.open('http://localhost:3000/cbe_popup','_blank','width=800, height=640, top=50, left=50')
+        //회사서버
+        // window.open('http://211.229.231.45:3000/cbe_popup','_blank','width=800, height=640, top=50, left=50')
+    }
+
+    function chatIframePopupToggle() {
+        const popupContainer = document.querySelector('#popup-container');
+        const nowState = popupContainer.style.display;
+        let newState = '';
+        if(nowState == 'flex') newState = 'none';
+        else if(nowState == 'none') newState = 'flex';
+        document.querySelector('#popup-container').style.display = newState;
+    }
+
+</script>
+</html>
